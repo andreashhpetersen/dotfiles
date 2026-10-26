@@ -1,0 +1,12 @@
+regolith.wallpaper.file : /usr/share/backgrounds/vim_wallpaper.jpg
+/* regolith.lockscreen.wallpaper.file : /usr/share/backgrounds/vim_wallpaper.jpg */
+i3-wm.mod: Mod4
+i3-wm.alt: Mod1
+!regolith.look.path: /usr/share/regolith-look/dracula
+regolith.look.path: /usr/share/regolith-look/solarized-dark
+i3-wm.program.lock: betterlockscreen -l
+
+gnome.terminal.font: MesloLGS Nerd Font 12
+gtk.font_name: Bitstream Vera Sans 12
+gtk.document_font_name: Sans 11
+gtk.monospace_font_name: MesloLGS Nerd Font 12

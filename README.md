@@ -2,15 +2,23 @@
 
 Personal dotfiles. Used on two machines:
 
-- an X11 / i3 box (`config/i3`, `config/polybar`, `Xresources`, `urxvt`)
-- a Wayland / niri box (niri itself configured on that machine, not tracked;
-  terminal is `config/alacritty`)
+- work: Ubuntu 22.04.5 + Regolith (X11 / i3-based). Regolith owns the base
+  i3 config and bar (i3xrocks); the only tracked customizations are a
+  `config.d` keybinding fragment and an `Xresources` override file, both
+  under `config/regolith2` (the `regolith2` name is Regolith's own
+  user-config directory convention, not tied to the installed
+  `regolith-system` package version).
+- personal: Wayland / niri + DankMaterialShell (`config/niri/config.kdl`;
+  DMS-generated `dms/*.kdl` is not tracked; terminal is `config/alacritty`)
 
 The shared configs (`zshrc`, `bashrc`, `vimrc`, `tmux.conf`) detect the
 session type at runtime, so the same files work under both.
 
-Nothing under `config/` is symlinked by `makesymlinks.sh` - link those by
-hand, e.g. `ln -s ~/dotfiles/config/alacritty ~/.config/alacritty`.
+`makesymlinks.sh` symlinks the shared configs plus `config/niri/config.kdl`
+and, only when Regolith is detected (`/etc/regolith` exists), the
+`config/regolith2` fragment and Xresources file. Everything else under
+`config/` (`alacritty`, `kitty`, `qutebrowser`) is machine-specific enough
+that it's linked by hand, e.g. `ln -s ~/dotfiles/config/alacritty ~/.config/alacritty`.
 
 ## Install
 
