@@ -192,6 +192,9 @@ augroup vimrc
     autocmd FileType tex,markdown,gitcommit setlocal spell
     " Markdown: don't treat a bare '<' (e.g. "v < 8") as an unclosed HTML tag
     autocmd Syntax markdown syntax clear htmlTag
+    " vim-markdown's naive emphasis regions treat any '_' (e.g. arr_0, run_1)
+    " as italic; the word-boundary-aware htmlItalic/htmlBold rules remain
+    autocmd Syntax markdown syntax clear mkdItalic mkdBold mkdBoldItalic
     " Close vim if NERDTree is the only window left
     autocmd BufEnter * if (winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree()) | quit | endif
 augroup END
