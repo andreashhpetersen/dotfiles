@@ -190,6 +190,8 @@ augroup vimrc
     autocmd FileType help setlocal number relativenumber
     " Spell-check for prose filetypes
     autocmd FileType tex,markdown,gitcommit setlocal spell
+    " Markdown: don't treat a bare '<' (e.g. "v < 8") as an unclosed HTML tag
+    autocmd Syntax markdown syntax clear htmlTag
     " Close vim if NERDTree is the only window left
     autocmd BufEnter * if (winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree()) | quit | endif
 augroup END
