@@ -48,6 +48,19 @@ if [ -d /etc/regolith ]; then
     ln -sfn "$dir/config/regolith2/i3xrocks/scripts/media" \
         "$HOME/.config/regolith2/i3xrocks/scripts/media"
     echo "link    ~/.config/regolith2/i3xrocks/{conf.d/20_media,scripts/media}"
+
+    # i3status-rust bar (Xresources points i3-wm.bar.status_command at this).
+    # Install the binary (not on crates.io or apt) with rustup + libpulse-dev:
+    #   BINDGEN_EXTRA_CLANG_ARGS=-I$(gcc -print-file-name=include) \
+    #   cargo install --locked --tag v0.36.2 \
+    #     --git https://github.com/greshake/i3status-rust i3status-rs
+    # then copy files/{icons,themes} from the cargo git checkout
+    # (~/.cargo/git/checkouts/i3status-rust-*/*/files) to
+    # ~/.local/share/i3status-rust/ (the binary does not embed them).
+    mkdir -p "$HOME/.config/regolith2/i3status-rust"
+    ln -sfn "$dir/config/regolith2/i3status-rust/config.toml" \
+        "$HOME/.config/regolith2/i3status-rust/config.toml"
+    echo "link    ~/.config/regolith2/i3status-rust/config.toml"
 fi
 
 # vim-plug (vim/autoload is gitignored)

@@ -5,6 +5,7 @@ i3-wm.alt: Mod1
 !regolith.look.path: /usr/share/regolith-look/dracula
 regolith.look.path: /usr/share/regolith-look/solarized-dark
 i3-wm.program.lock: betterlockscreen -l
+i3-wm.bar.status_command: ~/.cargo/bin/i3status-rs ~/.config/regolith2/i3status-rust/config.toml
 
 gnome.terminal.font: MesloLGS Nerd Font 12
 gtk.font_name: Bitstream Vera Sans 12
