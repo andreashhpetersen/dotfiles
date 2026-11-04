@@ -30,10 +30,11 @@ title=${title//&/&amp;}
 title=${title//</&lt;}
 title=${title//>/&gt;}
 
+# Icon shows the action a click performs (pause while playing, play while paused)
 if [ "$status" = "Playing" ]; then
-    icon=$(xrescat i3xrocks.label.mediaplaying "▶")
-else
     icon=$(xrescat i3xrocks.label.mediapaused "⏸")
+else
+    icon=$(xrescat i3xrocks.label.mediaplaying "▶")
 fi
 
 echo "$icon $title"
