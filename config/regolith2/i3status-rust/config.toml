@@ -3,7 +3,9 @@
 # Docs: https://github.com/greshake/i3status-rust/blob/master/doc/blocks.md
 
 [icons]
-icons = "material-nf"   # bar font is MesloLGS Nerd Font
+# The installed MesloLGS Nerd Font is v2 (no nf-md glyphs), so "material-nf"
+# renders as blanks. awesome4 uses codepoints that exist in it.
+icons = "awesome4"
 
 [theme]
 theme = "solarized-dark"
