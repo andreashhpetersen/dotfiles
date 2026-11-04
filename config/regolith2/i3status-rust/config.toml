@@ -46,6 +46,40 @@ format = " $icon {$ssid $signal_strength|Wired} "
 button = "left"
 cmd = "nm-connection-editor"
 
+# Bluetooth devices: each is hidden while disconnected. When connected it shows
+# the device icon and battery % (if BlueZ reports it). Right click toggles the
+# connection. (The Logitech hidpp_battery_* sysfs nodes only expose a coarse
+# capacity_level, so the battery block can't be used for them.)
+[[block]]
+block = "bluetooth"
+mac = "D2:AE:0A:03:94:CA"   # Keyboard K850
+format = " $icon{ $percentage|} "
+disconnected_format = ""
+
+[[block]]
+block = "bluetooth"
+mac = "EA:22:56:2D:54:43"   # M720 Triathlon mouse
+format = " $icon{ $percentage|} "
+disconnected_format = ""
+
+[[block]]
+block = "bluetooth"
+mac = "C8:7B:23:49:40:D6"   # Bose QC45
+format = " $icon{ $percentage|} "
+disconnected_format = ""
+
+[[block]]
+block = "bluetooth"
+mac = "C4:14:11:74:93:50"   # AirPods Pro
+format = " $icon{ $percentage|} "
+disconnected_format = ""
+
+[[block]]
+block = "backlight"
+device = "intel_backlight"
+# literal U+F185 (fa-sun-o): awesome4's backlight icon is an emoji moon
+format = "  $brightness "
+
 # Left click: toggle mute; right click: sound settings; scroll: volume
 [[block]]
 block = "sound"
