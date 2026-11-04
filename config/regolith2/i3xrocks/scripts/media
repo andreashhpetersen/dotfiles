@@ -1,0 +1,39 @@
+#!/bin/bash
+# "Now playing" block for i3xrocks, via MPRIS (playerctl).
+# Works for anything that publishes MPRIS: YouTube / Qobuz in the browser, mpv, ...
+# Prints nothing (block hidden) when no player is active.
+#
+# Clicks: left = play/pause, middle = previous, right = next
+
+MAXLEN=${MEDIA_MAXLEN:-45}
+
+case "$BLOCK_BUTTON" in
+    1) playerctl play-pause ;;
+    2) playerctl previous ;;
+    3) playerctl next ;;
+esac
+
+status=$(playerctl status 2>/dev/null) || exit 0
+[ "$status" = "Stopped" ] && exit 0
+
+title=$(playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null)
+# no artist (e.g. YouTube): drop the leading " - "
+title=${title# - }
+[ -z "$title" ] && exit 0
+
+if [ "${#title}" -gt "$MAXLEN" ]; then
+    title="${title:0:$((MAXLEN - 1))}…"
+fi
+
+# pango markup is on, so escape the title
+title=${title//&/&amp;}
+title=${title//</&lt;}
+title=${title//>/&gt;}
+
+if [ "$status" = "Playing" ]; then
+    icon=$(xrescat i3xrocks.label.mediaplaying "▶")
+else
+    icon=$(xrescat i3xrocks.label.mediapaused "⏸")
+fi
+
+echo "$icon $title"

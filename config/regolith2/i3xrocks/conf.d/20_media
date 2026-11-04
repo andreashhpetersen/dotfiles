@@ -1,0 +1,4 @@
+# Now playing (MPRIS via playerctl): left click play/pause, middle prev, right next
+[media]
+command=$HOME/.config/regolith2/i3xrocks/scripts/media
+interval=2

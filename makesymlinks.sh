@@ -40,6 +40,14 @@ if [ -d /etc/regolith ]; then
     ln -sfn "$dir/config/regolith2/Xresources" "$HOME/.config/regolith2/Xresources"
     echo "link    ~/.config/regolith2/i3/config.d/62_custom_mappings"
     echo "link    ~/.config/regolith2/Xresources"
+
+    # i3xrocks "now playing" block (needs playerctl)
+    mkdir -p "$HOME/.config/regolith2/i3xrocks/conf.d" "$HOME/.config/regolith2/i3xrocks/scripts"
+    ln -sfn "$dir/config/regolith2/i3xrocks/conf.d/20_media" \
+        "$HOME/.config/regolith2/i3xrocks/conf.d/20_media"
+    ln -sfn "$dir/config/regolith2/i3xrocks/scripts/media" \
+        "$HOME/.config/regolith2/i3xrocks/scripts/media"
+    echo "link    ~/.config/regolith2/i3xrocks/{conf.d/20_media,scripts/media}"
 fi
 
 # vim-plug (vim/autoload is gitignored)
