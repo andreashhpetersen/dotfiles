@@ -27,17 +27,34 @@ format = " $icon {$combo.str(max_w:45,rot_interval:0.5) $prev $play $next|} "
 block = "cpu"
 interval = 2
 format = " $icon $utilization "
+[[block.click]]
+button = "left"
+cmd = "gnome-system-monitor"
 
 [[block]]
 block = "memory"
 format = " $icon $mem_used_percents.eng(w:2) "
+[[block.click]]
+button = "left"
+cmd = "gnome-system-monitor"
 
+# Left click: connection editor (pick/manage networks)
 [[block]]
 block = "net"
 format = " $icon {$ssid $signal_strength|Wired} "
+[[block.click]]
+button = "left"
+cmd = "nm-connection-editor"
 
+# Left click: toggle mute; right click: sound settings; scroll: volume
 [[block]]
 block = "sound"
+[[block.click]]
+button = "left"
+action = "toggle_mute"
+[[block.click]]
+button = "right"
+cmd = "gnome-control-center sound"
 
 [[block]]
 block = "battery"
