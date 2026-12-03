@@ -61,3 +61,5 @@ endif
 " Open files with top-level sections expanded: headings of the next level down
 " stay visible, their bodies stay folded.
 setlocal foldlevel=1
+setlocal textwidth=80
+setlocal formatoptions-=l
