@@ -2,3 +2,7 @@
 # move focused workspace between monitors
 bindsym $mod+Ctrl+greater move workspace to output right
 bindsym $mod+Ctrl+less move workspace to output left
+
+# re-apply the saved monitor layout (autorandr profile) when the dock
+# fails to bring a monitor back after suspend; see `autorandr --save docked`
+bindsym $mod+Ctrl+d exec --no-startup-id autorandr --change --force
